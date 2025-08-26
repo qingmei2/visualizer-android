@@ -1,4 +1,5 @@
 <resources>
     <string name="app_name">Noise Demo</string>
     <string name="About">About</string>
+    <string name="unknown_exception">Unknown Error, please try again later.</string>
 </resources>

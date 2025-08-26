@@ -10,11 +10,11 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewAnimationUtils
 import android.view.animation.AccelerateInterpolator
+import android.widget.TextView
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.content.ContextCompat
 import com.paramsen.noise.sample.BuildConfig
 import com.paramsen.noise.sample.R
-import kotlinx.android.synthetic.main.view_info.view.*
 
 /**
  * @author Pär Amsen 07/2017
@@ -22,6 +22,11 @@ import kotlinx.android.synthetic.main.view_info.view.*
 
 class InfoView : ConstraintLayout {
     var showed = false
+
+    private lateinit var version: TextView
+    private lateinit var github: View
+    private lateinit var me: View
+    private lateinit var close: View
 
     constructor(context: Context) : this(context, null)
 
@@ -98,5 +103,12 @@ class InfoView : ConstraintLayout {
 
     private fun browser(url: String) {
         context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+    }
+
+    private fun setupViews() {
+        version = findViewById(R.id.version)
+        me = findViewById(R.id.me)
+        github = findViewById(R.id.github)
+        close = findViewById(R.id.close)
     }
 }
