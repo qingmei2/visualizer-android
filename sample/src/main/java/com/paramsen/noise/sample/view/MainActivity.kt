@@ -13,6 +13,7 @@ import android.view.animation.AccelerateDecelerateInterpolator
 import android.view.animation.Animation
 import android.view.animation.AnimationUtils
 import android.widget.ActionMenuView
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.view.menu.ActionMenuItemView
 import com.github.qingmei2.visualizer.fft.Noise
@@ -62,6 +63,10 @@ class MainActivity : AppCompatActivity() {
      * Subscribe to microphone
      */
     private fun start() {
+        if (!requestAudio()) {
+            Toast.makeText(this, "Microphone input is needed to display Spectrogram", Toast.LENGTH_LONG).show()
+            return
+        }
         val src = AudioSource().stream()
         val noise = Noise.real(4096)
 
@@ -143,7 +148,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun requestAudio(): Boolean {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && checkSelfPermission(RECORD_AUDIO) != PERMISSION_GRANTED) {
+        if (checkSelfPermission(RECORD_AUDIO) != PERMISSION_GRANTED) {
             requestPermissions(arrayOf(RECORD_AUDIO), 1337)
             return false
         }

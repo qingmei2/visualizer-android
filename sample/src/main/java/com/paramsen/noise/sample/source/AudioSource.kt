@@ -1,8 +1,13 @@
 package com.paramsen.noise.sample.source
 
+import android.Manifest
+import android.annotation.SuppressLint
+import android.content.pm.PackageManager
 import android.media.AudioFormat
 import android.media.AudioRecord
 import android.media.MediaRecorder
+import androidx.annotation.RequiresPermission
+import androidx.core.app.ActivityCompat
 import io.reactivex.BackpressureStrategy
 import io.reactivex.Flowable
 import io.reactivex.schedulers.Schedulers
@@ -17,6 +22,7 @@ const val SAMPLE_SIZE = 4096
  *
  * @author Pär Amsen 06/2017
  */
+@SuppressLint("MissingPermission")
 class AudioSource() {
     private val flowable: Flowable<FloatArray>
 

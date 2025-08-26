@@ -8,7 +8,7 @@ import android.util.Log
  */
 
 object Spectogram {
-    val TAG = javaClass.simpleName!!
+    private val TAG = javaClass.simpleName
 
     private val a = intArrayOf(20, 20, 25)
     private val b = intArrayOf(28, 135, 255)

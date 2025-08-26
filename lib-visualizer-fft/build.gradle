@@ -3,22 +3,14 @@ plugins {
     alias(libs.plugins.kotlin.android)
 }
 
-
-group = 'com.github.qingmei2'
-
-def VERSION_NAME = "0.1.0-alpha01"
-def VERSION_CODE = 1
-
-version = VERSION_NAME
-
 android {
+    namespace "com.github.qingmei2.visualizer.fft"
     compileSdkVersion 36
-    buildToolsVersion '36.0.0'
     defaultConfig {
-        minSdkVersion 21
+        minSdkVersion 26
         targetSdkVersion 36
-        versionCode VERSION_CODE
-        versionName VERSION_NAME
+        versionCode 1
+        versionName "0.1.0-alpha01"
         testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
 
         externalNativeBuild {
@@ -38,7 +30,13 @@ android {
             path "CMakeLists.txt"
         }
     }
-
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_11
+        targetCompatibility = JavaVersion.VERSION_11
+    }
+    kotlinOptions {
+        jvmTarget = "11"
+    }
     /* jitpack.io conf */
     task sourcesJar(type: Jar) {
         from android.sourceSets.main.java.srcDirs
