@@ -1,6 +1,7 @@
 package com.paramsen.noise.sample
 
-import android.app.Application
+import androidx.multidex.MultiDexApplication
 
-class SampleApplication : Application() {
+
+class SampleApplication : MultiDexApplication() {
 }
