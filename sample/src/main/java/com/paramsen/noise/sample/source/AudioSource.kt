@@ -13,8 +13,6 @@ import io.reactivex.Flowable
 import io.reactivex.schedulers.Schedulers
 import java.nio.FloatBuffer
 
-const val RATE_HZ = 44100
-const val SAMPLE_SIZE = 4096
 
 /**
  * Rx Flowable factory that expose a Flowable through stream() that while subscribed to emits
@@ -25,6 +23,11 @@ const val SAMPLE_SIZE = 4096
 @SuppressLint("MissingPermission")
 class AudioSource() {
     private val flowable: Flowable<FloatArray>
+
+    companion object {
+        const val RATE_HZ = 44100
+        const val SAMPLE_SIZE = 4096
+    }
 
     /**
      * The returned Flowable publish frames of two sizes; 4096 and 768. Roughly 10fps / 60fps.

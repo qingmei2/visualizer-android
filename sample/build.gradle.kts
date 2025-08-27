@@ -4,6 +4,15 @@ plugins {
 }
 
 android {
+    signingConfigs {
+        getByName("debug") {
+            keyAlias = "qqqqqq"
+            keyPassword = "qqqqqq"
+            storeFile = file("debug.jks")
+            storePassword = "qqqqqq"
+        }
+    }
+
     namespace = "com.paramsen.noise.sample"
     compileSdk = 36
     defaultConfig {
@@ -34,11 +43,24 @@ android {
     }
     buildFeatures {
         viewBinding = true
+        buildConfig = true
     }
-
+    flavorDimensions+="sample"
+    productFlavors {
+        create("prod") {
+            signingConfig = signingConfigs.getByName("debug")
+            versionNameSuffix = "-prod"
+            dimension = "sample"
+        }
+        create("devel") {
+            versionNameSuffix = "-devel"
+            dimension = "sample"
+        }
+    }
 }
 
 dependencies {
+    implementation(libs.androidx.multidex)
     implementation(libs.rxandroid)
     implementation(libs.exoplayer)
     implementation(libs.androidx.core.ktx)
