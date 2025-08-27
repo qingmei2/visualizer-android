@@ -35,7 +35,7 @@ class InfoView : ConstraintLayout {
     constructor(context: Context, attrs: AttributeSet?, defStyleAttr: Int) : super(context, attrs, defStyleAttr) {
         layoutParams = LayoutParams(LayoutParams.MATCH_CONSTRAINT, LayoutParams.WRAP_CONTENT)
         LayoutInflater.from(context).inflate(R.layout.view_info, this, true)
-
+        setupViews()
         setBackgroundColor(ContextCompat.getColor(context, R.color.colorPrimary))
         if (SDK_INT >= LOLLIPOP) elevation = 4f.px
         padding(16f.px.toInt())
